@@ -1,0 +1,34 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { background: #f4f6f9; color: #0f172a; font-family: Inter, system-ui, sans-serif; }
+body { background: #f4f6f9; min-height: 100vh; }
+h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; }
+/* light-theme text remap for classes written for the old dark theme */
+.text-gray-100, .text-gray-200 { color: #1e293b; }
+.text-gray-300 { color: #334155; }
+.text-gray-400 { color: #475569; }
+.text-gray-500 { color: #64748b; }
+.text-rose-200 { color: #991b1b; }
+html[data-senior="true"] { font-size: 20px; }
+html[data-senior="true"] button, html[data-senior="true"] .hit { min-height: 52px; padding-top: 0.75rem; padding-bottom: 0.75rem; }
+html[data-senior="true"] input, html[data-senior="true"] textarea, html[data-senior="true"] select { font-size: 1.125rem; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.06)]; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-sky-600 px-4 py-2 font-semibold text-white transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 transition hover:border-sky-600 hover:text-sky-700; }
+  .input { @apply w-full rounded-lg border-[1.5px] border-slate-300 bg-white px-3 py-2.5 text-slate-900 placeholder-slate-400 outline-none focus:border-sky-600 focus:ring-4 focus:ring-sky-100; }
+  .chip { @apply cursor-pointer rounded-full border border-slate-200 bg-white px-3 py-1 text-sm text-slate-700 transition hover:border-sky-600 hover:text-sky-700; }
+}
+
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+@keyframes ring { 0% { transform: scale(.8); opacity: .6 } 100% { transform: scale(1.8); opacity: 0 } }
+@keyframes drift { 0% { background-position: 0% 50% } 100% { background-position: 100% 50% } }
+@keyframes fadein { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+.anim-float { animation: floaty 4s ease-in-out infinite; }
+.anim-ring { animation: ring 2.4s ease-out infinite; }
+.anim-drift { background-size: 200% 200%; animation: drift 8s ease-in-out infinite alternate; }
+.anim-fade { animation: fadein .5s ease both; }

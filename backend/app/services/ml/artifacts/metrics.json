@@ -1,0 +1,33 @@
+{
+  "accuracy": 1.0,
+  "precision_macro": 1.0,
+  "recall_macro": 1.0,
+  "f1_macro": 1.0,
+  "confusion_matrix": [
+    [
+      24,
+      0,
+      0
+    ],
+    [
+      0,
+      24,
+      0
+    ],
+    [
+      0,
+      0,
+      24
+    ]
+  ],
+  "labels": [
+    "digital_arrest",
+    "phishing_upi_scam",
+    "safe"
+  ],
+  "dataset_size": 360,
+  "train_size": 288,
+  "test_size": 72,
+  "model_version": "hybrid-v1.0.0",
+  "note": "Held-out 20% stratified split of a curated, template-composed dataset; expect lower accuracy on real-world messages."
+}
